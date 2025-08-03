@@ -1,0 +1,22 @@
+local p, cam, m = game.Players.LocalPlayer, workspace.CurrentCamera, game.Players.LocalPlayer:GetMouse()
+local gui = Instance.new("ScreenGui", p:WaitForChild("PlayerGui"))
+gui.ResetOnSpawn = false -- هذا السطر يمنع اختفاء الزر بعد الموت
+
+local btn = Instance.new("TextButton", gui)
+btn.Size, btn.Position = UDim2.new(0,100,0,40), UDim2.new(0,10,0,10)
+btn.BackgroundColor3 = Color3.fromRGB(0,255,0)
+btn.Text = "ON"
+
+local on = true
+btn.MouseButton1Click:Connect(function()
+    on = not on
+    btn.Text = on and "ON" or "OFF"
+    btn.BackgroundColor3 = on and Color3.fromRGB(0,255,0) or Color3.fromRGB(255,0,0)
+end)
+
+m.Button1Down:Connect(function()
+    local ray = workspace:Raycast(cam.CFrame.Position, (m.Hit.p - cam.CFrame.Position).Unit * 500)
+    if on and ray then
+        p.Character.HumanoidRootPart.CFrame = CFrame.new(ray.Position + Vector3.new(0,3,0))
+    end
+end)
